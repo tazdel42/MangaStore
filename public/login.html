@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Manga Store</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Barra de navegación súper simple, solo con el logo para no distraer -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">MangaStore</a>
+    </div>
+  </nav>
+
+  <!-- Contenedor centralizado para el formulario -->
+  <div class="container mt-5">
+    <!-- justify-content-center centra horizontalmente la cajita en el medio de la pantalla -->
+    <div class="row justify-content-center">
+      <!-- col-md-6 hace que la cajita ocupe la mitad del espacio de la pantalla en PC -->
+      <div class="col-md-6">
+        
+        <!-- Tarjeta (Card) que envuelve el formulario dándole borde y color de fondo -->
+        <div class="card p-4">
+          <h2 class="text-center mb-4">Iniciar Sesión</h2>
+          
+          <!-- FORMULARIO DE LOGIN 
+               El ID "login-form" es vital. El archivo auth.js "escucha" cuándo este formulario es enviado (Submit) -->
+          <form id="login-form">
+            
+            <div class="mb-3">
+              <label for="email" class="form-label">Correo Electrónico</label>
+              <!-- type="email" asegura que el navegador te exija escribir un arroba '@' -->
+              <input type="email" class="form-control" id="email" required>
+            </div>
+            
+            <div class="mb-3">
+              <label for="password" class="form-label">Contraseña</label>
+              <!-- type="password" oculta las letras con puntitos negros por seguridad -->
+              <input type="password" class="form-control" id="password" required>
+            </div>
+            
+            <!-- Al presionar este botón, se dispara el evento 'submit' que atrapa auth.js -->
+            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+            
+          </form>
+          
+          <!-- Un enlace de cortesía por si el usuario aún no tiene cuenta -->
+          <div class="mt-3 text-center">
+            <a href="register.html" class="text-light">¿No tienes cuenta? Regístrate aquí</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cargamos la lógica de autenticación (Aquí es donde ocurre la magia de conectar con el servidor) -->
+  <script src="js/auth.js"></script>
+</body>
+</html>

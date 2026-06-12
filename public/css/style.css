@@ -1,0 +1,102 @@
+/**
+ * public/css/style.css
+ * Hoja de estilos personalizados.
+ * Aquí sobrescribimos algunos estilos por defecto de Bootstrap
+ * para darle ese aspecto de "Modo Oscuro" minimalista que pediste.
+ */
+
+/* =========================================
+   ESTILOS GENERALES DE LA PÁGINA
+   ========================================= */
+body {
+  /* Fondo casi negro para no cansar la vista */
+  background-color: #121212; 
+  /* Texto gris claro para que contraste bien contra el fondo oscuro */
+  color: #e0e0e0; 
+  /* Tipografía limpia y moderna */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* =========================================
+   BARRA DE NAVEGACIÓN (Navbar)
+   ========================================= */
+.navbar {
+  /* Le damos un color un pelín más claro que el fondo para que resalte */
+  background-color: #1f1f1f !important;
+  /* Una pequeña línea separadora debajo */
+  border-bottom: 1px solid #333;
+}
+
+/* Títulos y enlaces de la barra en color blanco absoluto */
+.navbar-brand, .nav-link {
+  color: #ffffff !important;
+}
+
+/* =========================================
+   TARJETAS DE LOS MANGAS (Cards)
+   ========================================= */
+.card {
+  /* Fondo oscuro para la tarjeta */
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  color: #e0e0e0;
+  /* Añadimos una transición suave para que la animación de "hover" no sea brusca */
+  transition: transform 0.2s;
+}
+
+/* Efecto mágico: Cuando pones el mouse encima de una tarjeta, ésta "flota" hacia arriba */
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-title {
+  color: #fff;
+}
+
+/* Forzamos que TODAS las portadas de los mangas midan exactamente lo mismo (350px).
+   object-fit: cover hace que la imagen no se achate, sino que se recorte elegantemente. */
+.card-img-top {
+  height: 350px;
+  object-fit: cover;
+}
+
+/* =========================================
+   BOTONES Y FORMULARIOS
+   ========================================= */
+/* Nuestro botón principal será de un tono púrpura para darle personalidad de tienda de Manga/Anime */
+.btn-primary {
+  background-color: #6200ea;
+  border-color: #6200ea;
+}
+
+/* Cuando le pasas el mouse por encima, se aclara un poco */
+.btn-primary:hover {
+  background-color: #7c4dff;
+  border-color: #7c4dff;
+}
+
+/* Las cajas de texto donde escribes tu correo y contraseña */
+.form-control {
+  background-color: #2c2c2c;
+  border: 1px solid #444;
+  color: #fff;
+}
+
+/* Cuando haces click en la caja de texto para escribir, le ponemos un contorno púrpura */
+.form-control:focus {
+  background-color: #333;
+  color: #fff;
+  border-color: #6200ea;
+  box-shadow: 0 0 0 0.25rem rgba(98, 0, 234, 0.25);
+}
+
+/* =========================================
+   TABLAS (Para el carrito y el panel de admin)
+   ========================================= */
+.table {
+  color: #e0e0e0;
+}
+
+.table-dark {
+  background-color: #1e1e1e;
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manga Store</title>
+  
+  <!-- Importamos Bootstrap 5 directamente desde internet (CDN) para hacer la página responsiva y bonita sin mucho esfuerzo -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Importamos nuestros estilos personalizados en CSS (El Tema Oscuro) que sobreescriben a Bootstrap -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =========================================
+       BARRA DE NAVEGACIÓN (HEADER)
+       ========================================= -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <!-- El logotipo/título principal de la tienda -->
+      <a class="navbar-brand" href="index.html">MangaStore</a>
+      
+      <!-- Este botón invisible solo aparece en pantallas pequeñas (celulares) para abrir el menú hamburguesa -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <!-- filter: invert(1) hace que el ícono de las tres rayitas se vuelva blanco para que se vea en el fondo negro -->
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+      
+      <!-- Contenedor de los enlaces del menú -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <!-- La id="nav-links" es muy importante. Javascript (main.js) buscará este ID para inyectarle 
+             los botones correctos dependiendo de si estás logueado o no -->
+        <ul class="navbar-nav ms-auto" id="nav-links">
+          <!-- Estos enlaces que ves aquí son temporales, Javascript los sobrescribirá en milisegundos -->
+          <li class="nav-item">
+            <a class="nav-link" href="cart.html">Carrito (<span id="cart-count">0</span>)</a>
+          </li>
+          <li class="nav-item" id="login-link">
+            <a class="nav-link" href="login.html">Iniciar Sesión</a>
+          </li>
+          <li class="nav-item" id="register-link">
+            <a class="nav-link" href="register.html">Registro</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================
+       CONTENIDO PRINCIPAL (CATÁLOGO)
+       ========================================= -->
+  <div class="container mt-5"> <!-- mt-5 es una clase de Bootstrap que añade margen superior (margin-top: 5) -->
+    <h1 class="text-center mb-4">Catálogo de Mangas</h1>
+    
+    <!-- El ID="products-container" es el punto clave.
+         Está completamente vacío porque Javascript (main.js) hará una llamada al servidor, 
+         descargará la lista de mangas y rellenará este div automáticamente con el código HTML de las "Tarjetas" (Cards) -->
+    <div class="row" id="products-container">
+      <!-- Los mangas aparecerán aquí por arte de magia (Javascript) -->
+    </div>
+  </div>
+
+  <!-- =========================================
+       SCRIPTS (LÓGICA)
+       ========================================= -->
+  <!-- Importamos la lógica de animaciones de Bootstrap (necesaria para el menú de celular) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Finalmente importamos NUESTRA propia lógica de la tienda (Cargar productos, revisar sesión, manejar el carrito) -->
+  <script src="js/main.js"></script>
+</body>
+</html>
