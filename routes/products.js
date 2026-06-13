@@ -8,8 +8,16 @@ const express = require('express');
 const router = express.Router();
 const multer = require('multer'); // Librería especializada en recibir archivos (imágenes) subidos desde el navegador
 const path = require('path');
+const fs = require('fs'); // Herramienta para leer/crear carpetas
 const Product = require('../models/Product'); // Nuestro molde de datos para un manga
 const { verifyToken, isAdmin } = require('../middleware/auth'); // Los guardias de seguridad
+
+// IMPORTANTE: Git ignora las carpetas vacías. Si alguien clona el proyecto, la carpeta 'uploads' no existirá.
+// Aquí le decimos a Node.js que revise si la carpeta existe, y si no, que la cree automáticamente.
+const uploadDir = path.join(__dirname, '../public/uploads/');
+if (!fs.existsSync(uploadDir)) {
+  fs.mkdirSync(uploadDir, { recursive: true });
+}
 
 /* CONFIGURACIÓN DE SUBIDA DE IMÁGENES (MULTER) */
 const storage = multer.diskStorage({
