@@ -6,7 +6,7 @@
  */
 
 // Esta es la dirección base de nuestro servidor (Backend) a donde haremos todas las peticiones.
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 // El carrito es un arreglo de JavaScript temporal que guardamos en la memoria del navegador ('localStorage').
 // Si ya tenías algo guardado (de una visita anterior), lo carga. Si no, crea un arreglo vacío [].

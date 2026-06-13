@@ -4,7 +4,7 @@
  * Captura lo que escribes y lo envía al servidor para iniciar sesión.
  */
 
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 /* FORMULARIO DE REGISTRO */
 const registerForm = document.getElementById('register-form');
