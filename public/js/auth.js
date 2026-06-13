@@ -6,11 +6,7 @@
 
 const API_URL = 'http://localhost:3000/api';
 
-/**
- * ========================================================
- * FORMULARIO DE REGISTRO
- * ========================================================
- */
+/* FORMULARIO DE REGISTRO */
 const registerForm = document.getElementById('register-form');
 // Verificamos si estamos en la página de registro (si el formulario existe)
 if (registerForm) {
@@ -49,11 +45,7 @@ if (registerForm) {
   });
 }
 
-/**
- * ========================================================
- * FORMULARIO DE INICIO DE SESIÓN (LOGIN)
- * ========================================================
- */
+/* FORMULARIO DE INICIO DE SESIÓN (LOGIN) */
 const loginForm = document.getElementById('login-form');
 if (loginForm) {
   loginForm.addEventListener('submit', async (e) => {

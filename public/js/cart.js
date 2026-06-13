@@ -87,11 +87,7 @@ window.removeFromCart = function(index) {
   updateNavbar();
 };
 
-/**
- * ========================================================
- * EL BOTÓN DE PAGAR (Checkout)
- * ========================================================
- */
+/* EL BOTÓN DE PAGAR (Checkout) */
 const checkoutBtn = document.getElementById('checkout-btn');
 if (checkoutBtn) {
   checkoutBtn.addEventListener('click', async () => {

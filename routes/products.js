@@ -11,9 +11,7 @@ const path = require('path');
 const Product = require('../models/Product'); // Nuestro molde de datos para un manga
 const { verifyToken, isAdmin } = require('../middleware/auth'); // Los guardias de seguridad
 
-/** =========================================================
- *  CONFIGURACIÓN DE SUBIDA DE IMÁGENES (MULTER)
- *  ========================================================= */
+/* CONFIGURACIÓN DE SUBIDA DE IMÁGENES (MULTER) */
 const storage = multer.diskStorage({
   // 1. ¿Dónde se guardará la imagen?
   destination: function (req, file, cb) {
@@ -34,9 +32,7 @@ const storage = multer.diskStorage({
 const upload = multer({ storage: storage });
 
 
-/** =========================================================
- *  RUTAS DEL CATÁLOGO
- *  ========================================================= */
+/* RUTAS DEL CATÁLOGO */
 
 // RUTA GET: Obtener todos los mangas (Público, cualquiera puede entrar a ver)
 router.get('/', async (req, res) => {

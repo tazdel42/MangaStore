@@ -26,23 +26,17 @@ const app = express();
 // Definimos en qué puerto va a correr el servidor. Si no hay uno en el .env, usa el 3000.
 const PORT = process.env.PORT || 3000;
 
-/** =========================================================
- *  MIDDLEWARES (Herramientas intermedias que procesan los datos)
- *  ========================================================= */
+/* MIDDLEWARES (Herramientas intermedias que procesan los datos) */
 app.use(cors()); // Habilita el acceso desde otras direcciones (Cross-Origin Resource Sharing)
 app.use(express.json()); // Le dice a Express que entienda la información que llega en formato JSON (como cuando enviamos un formulario)
 app.use(express.urlencoded({ extended: true })); // Le permite a Express entender datos complejos enviados por formularios
 
-/** =========================================================
- *  ARCHIVOS ESTÁTICOS (Frontend)
- *  ========================================================= */
+/* ARCHIVOS ESTÁTICOS (Frontend) */
 // Le decimos a Express que cualquier archivo dentro de la carpeta 'public' (HTML, CSS, JS, e Imágenes) 
 // puede ser accedido directamente desde el navegador de forma pública.
 app.use(express.static(path.join(__dirname, 'public')));
 
-/** =========================================================
- *  CONEXIÓN A LA BASE DE DATOS
- *  ========================================================= */
+/* CONEXIÓN A LA BASE DE DATOS */
 // Configuramos los servidores DNS a los de Google para evitar problemas de resolución de red (querySrv ECONNREFUSED)
 require('dns').setServers(['8.8.8.8', '1.1.1.1']);
 
@@ -51,9 +45,7 @@ mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('Conectado exitosamente a la base de datos MongoDB'))
   .catch(err => console.error('Error al conectar a MongoDB:', err));
 
-/** =========================================================
- *  RUTAS DE LA API (Endpoints)
- *  ========================================================= */
+/* RUTAS DE LA API (Endpoints) */
 // Importamos los archivos que contienen la lógica de nuestras diferentes secciones
 const authRoutes = require('./routes/auth');
 const productRoutes = require('./routes/products');
@@ -71,9 +63,7 @@ app.use('/api', (req, res) => {
     res.status(404).json({ message: 'Ruta de API no encontrada' });
 });
 
-/** =========================================================
- *  ARRANQUE DEL SERVIDOR
- *  ========================================================= */
+/* ARRANQUE DEL SERVIDOR */
 // Finalmente, le decimos al servidor que empiece a escuchar peticiones en el puerto definido
 app.listen(PORT, () => {
     console.log(`Servidor de MangaStore corriendo en http://localhost:${PORT}`);

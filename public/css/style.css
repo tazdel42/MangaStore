@@ -5,9 +5,7 @@
  * para darle ese aspecto de "Modo Oscuro" minimalista que pediste.
  */
 
-/* =========================================
-   ESTILOS GENERALES DE LA PÁGINA
-   ========================================= */
+/* ESTILOS GENERALES DE LA PÁGINA */
 body {
   /* Fondo casi negro para no cansar la vista */
   background-color: #121212; 
@@ -17,9 +15,7 @@ body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* =========================================
-   BARRA DE NAVEGACIÓN (Navbar)
-   ========================================= */
+/* BARRA DE NAVEGACIÓN (Navbar) */
 .navbar {
   /* Le damos un color un pelín más claro que el fondo para que resalte */
   background-color: #1f1f1f !important;
@@ -32,9 +28,7 @@ body {
   color: #ffffff !important;
 }
 
-/* =========================================
-   TARJETAS DE LOS MANGAS (Cards)
-   ========================================= */
+/* TARJETAS DE LOS MANGAS (Cards) */
 .card {
   /* Fondo oscuro para la tarjeta */
   background-color: #1e1e1e;
@@ -60,9 +54,7 @@ body {
   object-fit: cover;
 }
 
-/* =========================================
-   BOTONES Y FORMULARIOS
-   ========================================= */
+/* BOTONES Y FORMULARIOS */
 /* Nuestro botón principal será de un tono púrpura para darle personalidad de tienda de Manga/Anime */
 .btn-primary {
   background-color: #6200ea;
@@ -90,9 +82,7 @@ body {
   box-shadow: 0 0 0 0.25rem rgba(98, 0, 234, 0.25);
 }
 
-/* =========================================
-   TABLAS (Para el carrito y el panel de admin)
-   ========================================= */
+/* TABLAS (Para el carrito y el panel de admin) */
 .table {
   color: #e0e0e0;
 }

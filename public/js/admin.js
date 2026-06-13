@@ -62,11 +62,7 @@ async function loadAdminProducts() {
   }
 }
 
-/**
- * ========================================================
- * EL FORMULARIO PARA CREAR O EDITAR UN MANGA
- * ========================================================
- */
+/* EL FORMULARIO PARA CREAR O EDITAR UN MANGA */
 const form = document.getElementById('product-form');
 if (form) {
   form.addEventListener('submit', async (e) => {
